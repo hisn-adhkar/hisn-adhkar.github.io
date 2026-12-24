@@ -1223,7 +1223,7 @@ async function openShare(o){
   b.onclick=async()=>{key=k;ls("shth",k);paint();c=await makeImg(o,k,false);cs=await makeImg(o,k,true);im.src=(cur==="snap"?cs:c).toDataURL("image/png");bd.href=c.toDataURL("image/png")};th.append(b)});
  let cur="std";
  paint();
- const ttl=document.createElement("div");ttl.className="shh";ttl.textContent="مشاركة عبر";
+ const ttl=document.createElement("div");ttl.className="shh";ttl.textContent="مشاركة وحفظ";
  const row=document.createElement("div");row.className="shr3";
  const go=async(cv,name,fallback)=>{cv.toBlob(async b=>{try{const f=new File([b],name,{type:"image/png"});
    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"حصن الأذكار"});
@@ -1231,11 +1231,14 @@ async function openShare(o){
  const opt=(cls,ic,t,sub,fn)=>{const b=document.createElement("button");b.type="button";b.className="sho "+cls;b.innerHTML='<b>'+ic+'</b><span>'+t+'</span><small>'+sub+'</small>';b.onclick=fn;row.append(b);return b};
  const sn=opt("sn","👻","سناب شات","بطاقة طولية ٩:١٦",()=>{cur="snap";im.src=cs.toDataURL("image/png");go(cs,"hisn-adhkar-snap.png")});
  opt("xx","𝕏","منصة X","صورة البطاقة",()=>{cur="std";im.src=c.toDataURL("image/png");go(c,"hisn-adhkar.png",()=>{const t=(o.text||"").slice(0,270);window.open("https://x.com/intent/post?text="+encodeURIComponent(t),"_blank","noopener")})});
- opt("rg","↗","مشاركة عادية","كل التطبيقات",()=>{cur="std";im.src=c.toDataURL("image/png");go(c,"hisn-adhkar.png",()=>{const t=o.text||"";if(navigator.share)navigator.share({title:"حصن الأذكار",text:t}).catch(()=>{})})});
+ opt("rg","⬇","حفظ الصورة","في جهازك",()=>{cur="std";im.src=c.toDataURL("image/png");c.toBlob(async b=>{const f=new File([b],"hisn-adhkar.png",{type:"image/png"});
+   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+   try{if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"حصن الأذكار"});return}}catch(e){return}
+   const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="hisn-adhkar.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},"image/png")});
  const r2=document.createElement("div");r2.className="shr";
  const bc=document.createElement("button");bc.type="button";bc.textContent="إغلاق";bc.className="x";
  bc.onclick=closeShare;ov.addEventListener("click",e=>{if(e.target===ov)closeShare()});
- r2.append(bd,bc);bx.append(im,th,ttl,row,r2);ov.append(bx);document.body.append(ov);
+ r2.append(bc);bx.append(im,th,ttl,row,r2);ov.append(bx);document.body.append(ov);
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest&&e.target.closest(".sh");if(!b)return;e.preventDefault();e.stopPropagation();
