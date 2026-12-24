@@ -1,4 +1,4 @@
-const V="hisn-v51";
+const V="hisn-v52";
 const Q="hisn-q";
 const CORE=["./","index.html","manifest.webmanifest","icon.png","apple-touch-icon.png"];
 const FONT_CSS="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Tajawal:wght@400;700;800&family=Aref+Ruqaa:wght@400&display=swap";
