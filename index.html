@@ -1232,7 +1232,7 @@ async function openShare(o){
  paint();
  const ttl=document.createElement("div");ttl.className="shh";ttl.textContent="مشاركة وحفظ";
  const row=document.createElement("div");row.className="shr3";
- const msg=document.createElement("div");msg.className="shm";msg.textContent="عند الضغط تُفتح قائمة المشاركة؛ اختر منها Snapchat أو X وستنتقل الصورة إليه.";
+ const msg=document.createElement("div");msg.className="shm";msg.textContent="عند الضغط تُفتح قائمة المشاركة؛ اختر منها Snapchat أو X أو WhatsApp وستنتقل الصورة إليه.";
  const go=(which,fallback)=>{const f=F[which];
    if(!f){msg.textContent="جارٍ تجهيز الصورة… أعد المحاولة بعد لحظة.";return}
    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"حصن الأذكار"}).catch(e=>{if(e&&e.name!=="AbortError")msg.textContent="تعذّر فتح قائمة المشاركة على هذا الجهاز؛ استخدم «حفظ الصورة» ثم أرسلها من المعرض."})}
@@ -1244,15 +1244,17 @@ async function openShare(o){
  const xb=(t,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=fn;xs.append(b)};
  xb("نص",xtxt);
  xb("صورة",()=>{cur="std";im.src=c.toDataURL("image/png");go("std",xtxt)});
- opt("xx","𝕏","منصة X","نص أو صورة",()=>{xs.hidden=!xs.hidden});
- opt("rg","⬇","حفظ الصورة","في جهازك",()=>{cur="std";im.src=c.toDataURL("image/png");c.toBlob(async b=>{const f=new File([b],"hisn-adhkar.png",{type:"image/png"});
-   const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-   try{if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"حصن الأذكار"});return}}catch(e){return}
-   const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="hisn-adhkar.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},"image/png")});
+ opt("xx","𝕏","منصة X","نص أو صورة",()=>{xs.hidden=!xs.hidden;ws.hidden=true});
+ const ws=document.createElement("div");ws.className="shx";ws.hidden=true;
+ const wb=(t,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=fn;ws.append(b)};
+ const wtxt=()=>{const t=(o.title&&o.title!=="ذكر اليوم"?o.title+"\n":"")+(o.text||"");window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener")};
+ wb("نص",wtxt);
+ wb("صورة",()=>{cur="std";im.src=c.toDataURL("image/png");go("std")});
+ opt("wa","💬","واتساب","نص أو صورة",()=>{ws.hidden=!ws.hidden;xs.hidden=true});
  const r2=document.createElement("div");r2.className="shr";
  const bc=document.createElement("button");bc.type="button";bc.textContent="إغلاق";bc.className="x";
  bc.onclick=closeShare;ov.addEventListener("click",e=>{if(e.target===ov)closeShare()});
- r2.append(bc);bx.append(im,th,ttl,row,xs,msg,r2);ov.append(bx);document.body.append(ov);
+ r2.append(bc);bx.append(im,th,ttl,row,xs,ws,msg,r2);ov.append(bx);document.body.append(ov);
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest&&e.target.closest(".sh");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -1887,8 +1889,7 @@ async function pageCanvas(p,fi,pi){
  return c;
 }
 function snapOf(cv,pi){var W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),P=PP[pi];
- x.fillStyle=P.bg;x.fillRect(0,0,W,H);x.strokeStyle="#b8964f";x.lineWidth=3;x.strokeRect(34,34,W-68,H-68);x.lineWidth=1;x.globalAlpha=.5;x.strokeRect(44,44,W-88,H-88);x.globalAlpha=1;
- var aw=W-120,ah=H-250-150,sc=Math.min(aw/cv.width,ah/cv.height),w=cv.width*sc,h=cv.height*sc;x.drawImage(cv,(W-w)/2,250+(ah-h)/2,w,h);return c}
+ x.fillStyle=P.bg;x.fillRect(0,0,W,H);var sc=Math.min(W/cv.width,H/cv.height),w=cv.width*sc,h=cv.height*sc;x.drawImage(cv,(W-w)/2,(H-h)/2,w,h);return c}
 function closeQShare(){var o=$("qshov");if(o)o.remove()}
 async function openQShare(){
  var p=cur,pi=ppi(),old=$("qshov");if(old)old.remove();
